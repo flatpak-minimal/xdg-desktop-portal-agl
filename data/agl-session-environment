@@ -1,10 +1,11 @@
 #!/bin/sh
-# Wait for the compositor's Wayland socket, then publish it with the AGL
-# desktop name to the systemd user manager and the D-Bus activation
-# environment.
+# Wait for a Wayland socket, then publish it with the AGL desktop name to the
+# systemd user manager and the D-Bus activation environment. A socket made by
+# a socket unit can exist before the compositor runs; clients then block on
+# connect until it starts.
 #
 # AGL_WAYLAND_SOCKETS: names in $XDG_RUNTIME_DIR or absolute paths, tried in
-# order. agl-compositor serves wayland-0 and /run/wayland-0
+# order at each check. agl-compositor serves wayland-0 and /run/wayland-0
 # (agl-compositor.socket); OE-Core's weston.socket serves /run/wayland-0.
 
 set -eu

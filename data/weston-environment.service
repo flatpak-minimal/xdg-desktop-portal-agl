@@ -7,6 +7,8 @@ Before=xdg-desktop-portal-agl.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
+# fail instead of waiting forever if no socket appears
+TimeoutStartSec=90s
 # set AGL_WAYLAND_SOCKETS in a drop-in to wait for other sockets
 ExecStart=/usr/libexec/agl-session-environment
 
