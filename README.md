@@ -48,7 +48,18 @@ activation environment, so xdg-desktop-portal picks this backend.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `AGL_WAYLAND_SOCKETS` | `wayland-0 wayland-1 /run/wayland-0` | The sockets to look for, in order: a name in `$XDG_RUNTIME_DIR` or an absolute path. The first that exists becomes `WAYLAND_DISPLAY`. Set it in a drop-in for `weston-environment.service`. |
+| `AGL_WAYLAND_SOCKETS` | `wayland-0 wayland-1 /run/wayland-0` | The sockets to look for: a name in `$XDG_RUNTIME_DIR` or an absolute path. The list is checked every 0.5s and the first entry that exists at that moment becomes `WAYLAND_DISPLAY`, so the order only matters within one check. On an agl-compositor cold boot that is `/run/wayland-0`, because `agl-compositor.socket` creates it before the compositor creates `$XDG_RUNTIME_DIR/wayland-0`. Set it in a drop-in for `weston-environment.service`. |
+
+For example, in
+`/etc/systemd/user/weston-environment.service.d/sockets.conf`:
+
+```ini
+[Service]
+Environment="AGL_WAYLAND_SOCKETS=wayland-9 /run/wayland-0"
+```
+
+The value has spaces, so quote the whole assignment. Without the quotes
+systemd keeps only `wayland-9`.
 
 ## TODO / known issues
 
